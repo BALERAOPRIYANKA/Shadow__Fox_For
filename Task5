@@ -1,0 +1,52 @@
+import random
+
+
+
+rolls = 20
+count_6 = 0
+count_1 = 0
+two_6s = 0
+previous = 0
+
+print("Dice Rolls:")
+for i in range(rolls):
+    roll = random.randint(1, 6)
+    print(roll, end=" ")
+
+    if roll == 6:
+        count_6 += 1
+    if roll == 1:
+        count_1 += 1
+    if previous == 6 and roll == 6:
+        two_6s += 1
+
+    previous = roll
+
+print("\n\nNumber of times 6 appeared:", count_6)
+print("Number of times 1 appeared:", count_1)
+print("Number of times two 6s appeared in a row:", two_6s)
+
+
+
+completed = 0
+
+for i in range(10):
+    completed += 10
+    print("\nYou completed", completed, "jumping jacks.")
+
+    if completed == 100:
+        print("Congratulations! You completed all 100 jumping jacks.")
+        break
+
+    tired = input("Are you tired? (yes/y or no/n): ").lower()
+
+    if tired == "yes" or tired == "y":
+        skip = input("Do you want to skip the remaining sets? (yes/y or no/n): ").lower()
+        if skip == "yes" or skip == "y":
+            print("You completed a total of", completed, "jumping jacks.")
+            break
+        else:
+            print("Great! Keep going.")
+            print(100 - completed, "jumping jacks remaining.")
+    else:
+        print(100 - completed, "jumping jacks remaining.")
